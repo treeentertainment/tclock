@@ -1,23 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap");
-
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-html,
-body,
-#stage {
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/Orbitron-VariableFont_wght.ttf") format("truetype");
 }
 
 h1 {
@@ -80,20 +66,9 @@ button {
   padding: 0;
   border: none;
   margin: 0;
-  outline: none;
 }
 
-#playButton {
-  display: block;
-  font-size: 48px;
-}
-
-#pauseButton {
-  display: none;
-  font-size: 48px;
-}
-
-#resetButton {
+.ctlBtn {
   display: block;
   font-size: 48px;
 }

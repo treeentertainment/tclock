@@ -4,44 +4,21 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tclock</title>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-      crossorigin="anonymous"
-    ></script>
-    <!-- Compressed CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css"
-      crossorigin="anonymous"
-    />
-
-    <!-- Compressed JavaScript -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/js/foundation.min.js"
-      crossorigin="anonymous"
-    ></script>
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="index.css" />
+    <title>TClock</title>
+    <link rel="stylesheet" href="./css/lib/foundation.min.css" />
+    <link rel="stylesheet" href="./css/shared.css" />
+    <script src="./js/lib/jquery.min.js"></script>
+    <script src="./js/lib/foundation.min.js"></script>
+    <script src="./js/shared.js" defer></script>
   </head>
   <body>
-    <div id="stage">
-      <div class="container" id="container">
-        <p id="time" class="time text-center h1"></p>
-        <p id="date" class="date text-center h4"></p>
-      </div>
+    <div class="container" id="main-container">
+      <h1 id="time" class="time text-center"></h1>
+      <h4 id="date" class="date text-center"></h4>
     </div>
-    <script src="zoom.js"></script>
-    <script src="nav.js"></script>
     <script>
       $(document).foundation();
     </script>
-    <script src="fullscreen.button.js"></script>
-    <script src="index.js"></script>
+    <script src="./js/clock.js"></script>
   </body>
 </html>
