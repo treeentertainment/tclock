@@ -1,14 +1,20 @@
+body {
+  padding-top: var(--nav-height);
+}
+
 .app-nav {
-  position: relative;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  height: var(--nav-height);
   z-index: 1000;
   background: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
 }
 
 .app-nav ul {
@@ -16,6 +22,7 @@
   margin: 0;
   padding: 0;
   display: flex;
+  align-items: center;
 }
 
 .app-nav a {
@@ -33,17 +40,18 @@
 .app-nav-right img {
   max-width: 140px;
   height: auto;
+  display: block;
 }
 
 #menuToggle {
-  position: relative;
+  position: fixed;
   top: 10px;
   left: 10px;
   z-index: 1100;
   font-size: 22px;
   background: white;
   border: none;
-  padding: 10px 10px;
+  padding: 10px;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   display: none;
@@ -60,6 +68,10 @@
 }
 
 @media (max-width: 768px) {
+  body {
+    padding-top: 0;
+  }
+
   .app-nav {
     top: 0;
     left: -260px;
@@ -82,6 +94,7 @@
 
   .app-nav ul {
     flex-direction: column;
+    align-items: stretch;
     width: 100%;
   }
 
@@ -147,6 +160,7 @@
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
   }
 
   .app-nav-right img {

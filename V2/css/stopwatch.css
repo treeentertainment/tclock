@@ -6,24 +6,6 @@
   src: url("../fonts/Orbitron-VariableFont_wght.ttf") format("truetype");
 }
 
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-html,
-body {
-  height: 100%;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 h1 {
   font-size: 48px;
   font-family: "Montserrat", sans-serif;
