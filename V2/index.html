@@ -5,19 +5,17 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TClock</title>
-    <script src="./js/lib/jquery.min.js"></script>
     <link rel="stylesheet" href="./css/lib/foundation.min.css" />
+    <link rel="stylesheet" href="./css/shared.css" />
+    <script src="./js/lib/jquery.min.js"></script>
     <script src="./js/lib/foundation.min.js"></script>
-    <link rel="stylesheet" href="./css/index.css" />
+    <script src="./js/shared.js" defer></script>
   </head>
   <body>
-    <div id="stage">
-      <div class="container" id="container">
-        <h1 id="time" class="time text-center"></h1>
-        <h4 id="date" class="date text-center"></h4>
-      </div>
+    <div class="container" id="main-container">
+      <h1 id="time" class="time text-center"></h1>
+      <h4 id="date" class="date text-center"></h4>
     </div>
-    <script src="./js/shared.js"></script>
     <script>
       $(document).foundation();
     </script>

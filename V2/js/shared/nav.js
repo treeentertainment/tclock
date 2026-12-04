@@ -1,85 +1,105 @@
-document.body.insertAdjacentHTML(
-  "afterbegin",
-  `
-<button id="menuToggle">☰</button>
+(() => {
+  function initNav() {
+    if (document.querySelector(".app-nav")) return;
 
-<div class="app-nav">
-  <div class="app-nav-left">
-    <ul>
-      <li class="menu-logo-row">
-        <a href="./index.html">TCLOCK</a>
-        <button id="menuCloseBtn">✕</button>
-      </li>
-      <li><a href="./index.html">시계</a></li>
-      <li><a href="./timer.html">타이머</a></li>
-      <li><a href="./alarm.html">알람</a></li>
-      <li><a href="./stopwatch.html">스탑워치</a></li>
-    </ul>
-  </div>
-  <div class="app-nav-right">
-    <ul>
-      <li>
-        <a href="https://github.com/treeentertainment/tclock" target="_blank" rel="noopener">
-          <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-        </a>
-      </li>
-    </ul>
-  </div>
-</div>
-`,
-);
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      `
+        <button
+          type="button"
+          id="menuToggle"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="appNav"
+        >☰</button>
 
-const toggleBtn = document.getElementById("menuToggle");
-const closeBtn = document.getElementById("menuCloseBtn");
-const topBarEl = document.querySelector(".app-nav");
+        <nav id="appNav" class="app-nav" aria-label="메인 네비게이션">
+          <div class="app-nav-left">
+            <ul>
+              <li class="menu-logo-row">
+                <a href="./index.html">TCLOCK</a>
+                <button type="button" id="menuCloseBtn" aria-label="메뉴 닫기">✕</button>
+              </li>
+              <li><a href="./index.html">시계</a></li>
+              <li><a href="./timer.html">타이머</a></li>
+              <li><a href="./alarm.html">알람</a></li>
+              <li><a href="./stopwatch.html">스탑워치</a></li>
+            </ul>
+          </div>
+          <div class="app-nav-right">
+            <ul>
+              <li>
+                <a href="https://github.com/treeentertainment/tclock" target="_blank" rel="noopener noreferrer">
+                  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        `,
+    );
 
-function adjustDisplay() {
-  if (!topBarEl || !toggleBtn) return;
+    const toggleBtn = document.getElementById("menuToggle");
+    const closeBtn = document.getElementById("menuCloseBtn");
+    const topBarEl = document.getElementById("appNav");
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
 
-  if (window.innerWidth > 768) {
-    document.body.style.paddingTop = topBarEl.offsetHeight + "px";
-  } else {
-    document.body.style.paddingTop = "0px";
-  }
-}
+    function setSidebarState(isOpen) {
+      topBarEl.classList.toggle("open", isOpen);
+      document.body.classList.toggle("sidebar-open", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
 
-function closeSidebar() {
-  if (!topBarEl) return;
-  topBarEl.classList.remove("open");
-  document.body.classList.remove("sidebar-open");
-}
+    function adjustDisplay() {
+      if (mobileQuery.matches) {
+        document.body.style.paddingTop = "0px";
+      } else {
+        document.body.style.paddingTop = `${topBarEl.offsetHeight}px`;
+        if (topBarEl.classList.contains("open")) {
+          setSidebarState(false);
+        }
+      }
+    }
 
-document.addEventListener("DOMContentLoaded", (event) => {
-  if (window.ResizeObserver) {
-    const observer = new ResizeObserver(() => adjustDisplay());
-    if (topBarEl) observer.observe(topBarEl);
-  } else {
-    window.addEventListener("load", adjustDisplay);
-    window.addEventListener("resize", adjustDisplay);
-  }
+    requestAnimationFrame(adjustDisplay);
+    mobileQuery.addEventListener("change", adjustDisplay);
 
-  if (toggleBtn && topBarEl) {
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(adjustDisplay);
+      observer.observe(topBarEl);
+    } else {
+      window.addEventListener("resize", adjustDisplay);
+    }
+
     toggleBtn.addEventListener("click", () => {
-      topBarEl.classList.toggle("open");
-      document.body.classList.toggle("sidebar-open");
+      const willOpen = !topBarEl.classList.contains("open");
+      setSidebarState(willOpen);
+    });
+
+    closeBtn.addEventListener("click", () => setSidebarState(false));
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileQuery.matches &&
+        topBarEl.classList.contains("open") &&
+        !topBarEl.contains(e.target) &&
+        !toggleBtn.contains(e.target)
+      ) {
+        setSidebarState(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && topBarEl.classList.contains("open")) {
+        setSidebarState(false);
+        toggleBtn.focus();
+      }
     });
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      closeSidebar();
-    });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNav, { once: true });
+  } else {
+    initNav();
   }
-});
-
-document.addEventListener("click", (e) => {
-  if (
-    window.innerWidth <= 768 &&
-    topBarEl &&
-    topBarEl.classList.contains("open") &&
-    !topBarEl.contains(e.target) &&
-    e.target.id !== "menuToggle"
-  ) {
-    closeSidebar();
-  }
-});
+})();

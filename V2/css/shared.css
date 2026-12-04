@@ -1,0 +1,29 @@
+@import url(shared/fullscreen.css);
+@import url(shared/nav.css);
+@import url(shared/zoom.css);
+
+:root {
+  --nav-height: 60px;
+  --zoom-scale: 1;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+#main-container {
+  padding-top: var(--nav-height);
+  background-color: white;
+}
+
+body,
+html {
+  overflow: hidden;
+}
+
+#container {
+  height: 100vh;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}

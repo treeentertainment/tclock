@@ -1,59 +1,46 @@
-document.addEventListener("DOMContentLoaded", () => {
-  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
-  const style = document.createElement("style");
-  style.textContent = `
-    :root { --zoom-scale: 1; }
+(() => {
+  function initZoom() {
+    const container = document.getElementById("main-container");
+    if (!container || document.querySelector(".zoom-controller")) return;
 
-    .zoom-controller {
-      position: relative;
-      bottom: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      z-index: 9999;
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      `
+      <div class="zoom-controller text-center">
+        <input
+          type="range"
+          id="zoomRange"
+          min="50"
+          max="500"
+          value="100"
+          step="1"
+          aria-label="화면 확대/축소 조절"
+        />
+      </div>
+      `,
+    );
+
+    const range = document.getElementById("zoomRange");
+
+    function applyZoom(rawValue) {
+      const numeric = parseInt(rawValue, 10);
+      if (Number.isNaN(numeric)) return;
+
+      const scale = numeric / 100;
+      container.style.transform = `scale(${scale})`;
+      document.documentElement.style.setProperty("--zoom-scale", String(scale));
     }
 
-    body, html {
-      overflow: hidden;
-    }
+    applyZoom(range.value || 100);
 
-    #container {
-      height: 100vh;
-      transform-origin: top center;
-      transition: transform 0.2s ease;
-    }
-  `;
-  document.head.appendChild(style);
-
-  document.body.insertAdjacentHTML(
-    "afterbegin",
-    `
-    <div class="zoom-controller text-center">
-      <input
-        type="range"
-        id="zoomRange"
-        min="50"
-        max="500"
-        value="100"
-        step="1"
-      />
-    </div>
-    `,
-  );
-
-  const container = document.getElementById("container");
-  const range = document.getElementById("zoomRange");
-
-  function applyZoom(value) {
-    const scale = value / 100;
-    container.style.transform = `scale(${scale})`;
-    document.documentElement.style.setProperty("--zoom-scale", scale);
+    range.addEventListener("input", (event) => {
+      applyZoom(event.target.value);
+    });
   }
 
-  const initial = parseInt(range.value(), 10) || 100;
-  applyZoom(initial);
-
-  range.addEventListener("input", function (event) {
-    applyZoom(event.value);
-  });
-});
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initZoom, { once: true });
+  } else {
+    initZoom();
+  }
+})();

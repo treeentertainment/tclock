@@ -1,0 +1,8 @@
+.zoom-controller {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  z-index: 9999;
+}
