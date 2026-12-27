@@ -1,0 +1,40 @@
+@import url(shared/fullscreen.css);
+@import url(shared/nav.css);
+@import url(shared/footer.css);
+
+:root {
+  --nav-height: 60px;
+  --zoom-scale: 1;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+#fullscreen-container {
+  background-color: white;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}
+
+#zoom-container {
+  padding-top: var(--nav-height) !important;
+}
+
+body,
+html {
+  overflow-x: hidden;
+}
+
+#controls > summary {
+  position: sticky !important;
+}
+
+#controls > details {
+  position: relative !important;
+}
+
+.controls-container {
+  margin-top: 12px;
+}

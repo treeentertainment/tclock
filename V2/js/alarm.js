@@ -1,3 +1,7 @@
+import insertCopyright from "./shared/copyright.js";
+
+insertCopyright();
+
 const currentTime = document.querySelector("#time");
 const currentDate = document.querySelector("#date");
 const content = document.querySelector(".content");
@@ -105,7 +109,6 @@ const setAlarm = () => {
 const stopAlarm = () => {
   ringtone.pause();
   ringtone.currentTime = 0;
-  $("#alarmFinished").foundation("close");
   alarmTime = "";
   isAlarmSet = false;
   content.classList.remove("disable");
@@ -114,4 +117,7 @@ const stopAlarm = () => {
 };
 
 setAlarmBtn.addEventListener("click", setAlarm);
-stopAlarmBtn.addEventListener("click", stopAlarm);
+$("#alarmFinished").on("closed.zf.reveal", stopAlarm);
+stopAlarmBtn.addEventListener("click", () => {
+  $("#alarmFinished").foundation("close");
+});

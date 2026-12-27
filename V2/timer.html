@@ -1,149 +1,159 @@
 <!doctype html>
-<html class="no-js" lang="ko">
+<html class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tclock</title>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-      crossorigin="anonymous"
-    ></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/js/foundation.min.js"
-      crossorigin="anonymous"
-    ></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="timer.css" />
+    <title>TClock</title>
+    <link rel="stylesheet" href="./css/lib/foundation.min.css" />
+    <link rel="stylesheet" href="./css/shared.css" />
+    <script src="./js/lib/jquery.min.js"></script>
+    <script src="./js/lib/foundation.min.js"></script>
+    <script src="./js/shared.js" defer></script>
+    <link rel="stylesheet" href="./css/timer.css" />
   </head>
-
   <body>
-    <div id="stage">
+    <div id="fullscreen-container">
       <div class="container" id="container">
-        <br />
-
         <div id="timer"></div>
-
-        <div id="controls">
-          <details id="timer-controls" open>
-            <summary>
-              <span class="material-symbols-outlined">menu</span>
-              타이머 제어
-            </summary>
-            <button id="start-timer" class="button">
-              <span class="material-symbols-outlined">play_circle</span>
-            </button>
-            <button id="pause-timer" class="button">
-              <span class="material-symbols-outlined">pause_circle</span>
-            </button>
-            <button id="reset-timer" class="button">
-              <span class="material-symbols-outlined">restart_alt</span>
-            </button>
-          </details>
-
-          <details id="timer-settings">
-            <summary>
-              <span class="material-symbols-outlined"
-                >settings_applications</span
-              >타이머 설정
-            </summary>
-
-            <div class="grid-x grid-margin-x align-middle">
-              <div class="cell auto">
-                <label>시</label>
-                <div class="input-group">
-                  <input
-                    type="button"
-                    class="button alert adjust-time"
-                    value="-"
-                    data-unit="hour"
-                    data-action="minus"
-                  />
-                  <input
-                    id="hours-input"
-                    class="input-group-field"
-                    type="number"
-                    min="0"
-                    value="0"
-                  />
-                  <input
-                    type="button"
-                    class="button success adjust-time"
-                    value="+"
-                    data-unit="hour"
-                    data-action="plus"
-                  />
-                </div>
-              </div>
-
-              <div class="cell auto">
-                <label>분</label>
-                <div class="input-group">
-                  <input
-                    type="button"
-                    class="button alert adjust-time"
-                    value="-"
-                    data-unit="minute"
-                    data-action="minus"
-                  />
-                  <input
-                    id="minutes-input"
-                    class="input-group-field"
-                    type="number"
-                    min="0"
-                    value="0"
-                  />
-                  <input
-                    type="button"
-                    class="button success adjust-time"
-                    value="+"
-                    data-unit="minute"
-                    data-action="plus"
-                  />
-                </div>
-              </div>
-
-              <div class="cell auto">
-                <label>초</label>
-                <div class="input-group">
-                  <input
-                    type="button"
-                    class="button alert adjust-time"
-                    value="-"
-                    data-unit="second"
-                    data-action="minus"
-                  />
-                  <input
-                    id="seconds-input"
-                    class="input-group-field"
-                    type="number"
-                    min="0"
-                    value="0"
-                  />
-                  <input
-                    type="button"
-                    class="button success adjust-time"
-                    value="+"
-                    data-unit="second"
-                    data-action="plus"
-                  />
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
       </div>
     </div>
-    <footer class="copyright">
-      <div class="meta">
+    <footer class="footer">
+      <div id="control-container">
+        <details id="timer-controls" open>
+          <summary>
+            <img src="./icons/menu.svg" alt="menu" width="24" height="24" />
+          </summary>
+          <div class="grid-x grid-margin-x align-middle">
+            <div class="cell auto">
+              <button id="start-timer" class="button">
+                <img
+                  src="./icons/play_circle.svg"
+                  alt="play"
+                  width="24"
+                  height="24"
+                />
+              </button>
+            </div>
+            <div class="cell auto">
+              <button id="pause-timer" class="button">
+                <img
+                  src="./icons/pause_circle.svg"
+                  alt="pause"
+                  width="24"
+                  height="24"
+                />
+              </button>
+            </div>
+            <div class="cell auto">
+              <button id="reset-timer" class="button">
+                <img
+                  src="./icons/restart_alt.svg"
+                  alt="restart"
+                  width="24"
+                  height="24"
+                />
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details id="timer-settings">
+          <summary>
+            <img
+              src="./icons/settings_applications.svg"
+              alt="Settings"
+              width="24"
+              height="24"
+            />
+          </summary>
+
+          <div class="grid-x grid-margin-x align-middle">
+            <div class="cell auto">
+              <label>시</label>
+              <div class="input-group">
+                <input
+                  type="button"
+                  class="button alert adjust-time"
+                  value="-"
+                  data-unit="hour"
+                  data-action="minus"
+                />
+                <input
+                  id="hours-input"
+                  class="input-group-field"
+                  type="number"
+                  min="0"
+                  value="0"
+                />
+                <input
+                  type="button"
+                  class="button success adjust-time"
+                  value="+"
+                  data-unit="hour"
+                  data-action="plus"
+                />
+              </div>
+            </div>
+
+            <div class="cell auto">
+              <label>분</label>
+              <div class="input-group">
+                <input
+                  type="button"
+                  class="button alert adjust-time"
+                  value="-"
+                  data-unit="minute"
+                  data-action="minus"
+                />
+                <input
+                  id="minutes-input"
+                  class="input-group-field"
+                  type="number"
+                  min="0"
+                  value="0"
+                />
+                <input
+                  type="button"
+                  class="button success adjust-time"
+                  value="+"
+                  data-unit="minute"
+                  data-action="plus"
+                />
+              </div>
+            </div>
+
+            <div class="cell auto">
+              <label>초</label>
+              <div class="input-group">
+                <input
+                  type="button"
+                  class="button alert adjust-time"
+                  value="-"
+                  data-unit="second"
+                  data-action="minus"
+                />
+                <input
+                  id="seconds-input"
+                  class="input-group-field"
+                  type="number"
+                  min="0"
+                  value="0"
+                />
+                <input
+                  type="button"
+                  class="button success adjust-time"
+                  value="+"
+                  data-unit="second"
+                  data-action="plus"
+                />
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="copyright">
         <img
           src="https://gongu.copyright.or.kr/static/gongu/img/common/img_license21.png"
           alt="CC BY"
@@ -168,13 +178,6 @@
         </div>
       </div>
     </footer>
-
-    <script src="zoom.js"></script>
-    <script src="nav.js"></script>
-    <script>
-      $(document).foundation();
-    </script>
-    <script src="fullscreen.button.js"></script>
-    <script src="timer.js"></script>
+    <script src="./js/timer.js"></script>
   </body>
 </html>

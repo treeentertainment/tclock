@@ -1,0 +1,30 @@
+footer {
+  position: fixed;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 98vw;
+  max-height: 30vh !important;
+  display: flex;
+  padding: 8px 12px;
+  overflow-y: scroll !important;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #444;
+  backdrop-filter: blur(10px);
+}
+
+.footers {
+  align-items: center;
+  padding-top: 10px;
+}
+
+.footers:not(summary) {
+  align-items: center !important;
+}
+
+.zoom-controller {
+  bottom: 70px;
+}
