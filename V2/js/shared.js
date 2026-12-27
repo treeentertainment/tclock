@@ -60,8 +60,11 @@ const ScriptLoader = (() => {
   return { load, loadAll };
 })();
 
+$(document).foundation();
+
 ScriptLoader.loadAll([
   "./js/shared/nav.js",
-  "./js/shared/zoom.js",
+  "./js/shared/footer.js",
   "./js/shared/fullscreen.js",
+  "./js/shared/zoom.js",
 ]);

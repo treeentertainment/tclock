@@ -1,0 +1,7 @@
+(() => {
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `
+      `,
+  );
+})();

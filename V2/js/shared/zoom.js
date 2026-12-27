@@ -1,9 +1,9 @@
 (() => {
   function initZoom() {
-    const container = document.getElementById("main-container");
+    const container = document.getElementById("zoom-container");
     if (!container || document.querySelector(".zoom-controller")) return;
 
-    document.body.insertAdjacentHTML(
+    document.getElementById("footer-left").insertAdjacentHTML(
       "afterbegin",
       `
       <div class="zoom-controller text-center">

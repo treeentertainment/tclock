@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="no-js" lang="ko">
+<html class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
@@ -12,13 +12,16 @@
     <script src="./js/shared.js" defer></script>
   </head>
   <body>
-    <div class="container" id="main-container">
-      <h1 id="time" class="time text-center"></h1>
-      <h4 id="date" class="date text-center"></h4>
+    <div id="fullscreen-container">
+      <div id="zoom-container">
+        <h1 id="time" class="time text-center"></h1>
+        <h4 id="date" class="date text-center"></h4>
+      </div>
     </div>
-    <script>
-      $(document).foundation();
-    </script>
+    <footer id="footer-container">
+      <div id="footer-left" class="footers"></div>
+      <div id="footer-right" class="footers"></div>
+    </footer>
     <script src="./js/clock.js"></script>
   </body>
 </html>

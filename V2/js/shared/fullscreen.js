@@ -2,7 +2,7 @@
   function initFullscreen() {
     const isSupported =
       document.fullscreenEnabled || document.webkitFullscreenEnabled;
-    const mainEl = document.getElementById("main-container");
+    const mainEl = document.getElementById("fullscreen-container");
     if (!isSupported || !mainEl) return;
 
     if (document.querySelector(".js-toggle-fullscreen-btn")) return;

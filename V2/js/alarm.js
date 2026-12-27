@@ -1,3 +1,7 @@
+import insertCopyright from "./shared/copyright.js";
+
+insertCopyright();
+
 const currentTime = document.querySelector("#time");
 const currentDate = document.querySelector("#date");
 const content = document.querySelector(".content");
